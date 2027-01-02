@@ -1,5 +1,5 @@
 # Multi-stage Dockerfile for Google Cloud Run (Node 24 Alpine, Minimal Footprint)
-FROM node:25-alpine AS builder
+FROM node:26-alpine AS builder
 
 WORKDIR /app
 
@@ -10,7 +10,7 @@ COPY src/ ./src/
 RUN npm ci && npm run build
 
 # Production Runner
-FROM node:25-alpine AS runner
+FROM node:26-alpine AS runner
 
 WORKDIR /app
 
